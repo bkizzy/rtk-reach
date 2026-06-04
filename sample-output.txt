@@ -1,0 +1,51 @@
+RTK Reach Analysis (all projects, last 7d)
+════════════════════════════════════════════════════════════
+
+Sessions scanned:    6
+Tool result tokens:  214.7K
+Billed input:        18.7K
+Cache reads:         529.7M
+Cache creations:     16.6M
+Output tokens:       3.2M
+
+Reach Headline:
+  Bash share of tool results:     30.5%
+  RTK active on Bash output:      6.6%
+  RTK reachable on Bash output:   50.4%
+  RTK reachable on all tools:     15.4%
+
+Reach meter: ████░░░░░░░░░░░░░░░░░░░░ 15.4% of total tool-result tokens
+
+By Tool
+───────────────────────────────────────────────────────────────────────
+  #  Tool                          Calls   Tokens   Share       Impact
+───────────────────────────────────────────────────────────────────────
+  1. Read                            125    90.8K   42.3%  ██████████
+  2. Bash                            483    65.6K   30.5%  ███████░░░
+  3. ExitPlanMode                     30    22.6K   10.5%  ██░░░░░░░░
+  4. Edit                            351    11.6K    5.4%  █░░░░░░░░░
+  5. Agent                             8     9.6K    4.5%  █░░░░░░░░░
+  6. mcp__xxxxxxxxxxxxxxxx__x...      56     7.0K    3.2%  █░░░░░░░░░
+  7. Write                           117     3.6K    1.7%  ░░░░░░░░░░
+  8. AskUserQuestion                  15     1.4K    0.6%  ░░░░░░░░░░
+  9. TodoWrite                        24      960    0.4%  ░░░░░░░░░░
+ 10. WebFetch                          8      818    0.4%  ░░░░░░░░░░
+ 11. Unknown                           7      487    0.2%  ░░░░░░░░░░
+ 12. mcp__xxxxxxxxxxxxxxxx__x...       2      217    0.1%  ░░░░░░░░░░
+ 13. ToolSearch                       16        0    0.0%  ░░░░░░░░░░
+───────────────────────────────────────────────────────────────────────
+
+Bash Breakdown
+───────────────────────────────────────────────────────────────────────
+  #  Bucket              Calls   Tokens   Share        Status          Bar
+───────────────────────────────────────────────────────────────────────
+  1. rtk-wrapped            13     4.4K    6.6%  active        █░░░░░░░░░
+  2. rtk-coverable         189    28.7K   43.8%  available     ████░░░░░░
+  3. other                 281    32.5K   49.6%  out-of-scope  █████░░░░░
+───────────────────────────────────────────────────────────────────────
+
+Notes
+  - Token counts estimated as chars / 4.
+  - Read / Grep / Glob bypass the Bash hook (out of RTK's reach).
+  - 'rtk-coverable' = RTK has a wrapper but the call didn't use it.
+  - Run `rtk discover` for command-level missed-opportunity detail.
